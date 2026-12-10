@@ -1,0 +1,11 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .paper-grain {
+      background-image: radial-gradient(rgba(24, 24, 24, 0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+  
