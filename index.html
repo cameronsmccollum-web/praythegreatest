@@ -368,21 +368,16 @@
     <div id="modal-standard-01-body" class="mb-gutter-xl">
       <form id="join-form" class="flex flex-col gap-gutter-md" onsubmit="handleJoinSubmit(event)">
         <div class="flex flex-col gap-gutter-xs">
-          <label for="join-role" class="font-label text-label-sm text-charcoal">How are you joining?</label>
-          <select id="join-role" class="rounded-lg border-warm-paper-border bg-warm-paper-dim font-body text-body-md text-charcoal focus:border-crayon-red focus:ring-crayon-red">
-            <option>Individual or Family</option>
-            <option>Local Church</option>
-            <option>Ministry or Organization</option>
-            <option>Prayer Group</option>
-          </select>
+          <label for="join-first" class="font-label text-label-sm text-charcoal">First name</label>
+          <input id="join-first" name="entry.786448956" type="text" required autocomplete="given-name" placeholder="Grace" class="rounded-lg border-warm-paper-border bg-warm-paper-dim font-body text-body-md text-charcoal focus:border-crayon-red focus:ring-crayon-red">
         </div>
         <div class="flex flex-col gap-gutter-xs">
-          <label for="join-name" class="font-label text-label-sm text-charcoal">Name or Church</label>
-          <input id="join-name" type="text" required placeholder="Grace Community Church" class="rounded-lg border-warm-paper-border bg-warm-paper-dim font-body text-body-md text-charcoal focus:border-crayon-red focus:ring-crayon-red">
+          <label for="join-last" class="font-label text-label-sm text-charcoal">Last name</label>
+          <input id="join-last" name="entry.2522502" type="text" required autocomplete="family-name" placeholder="Smith" class="rounded-lg border-warm-paper-border bg-warm-paper-dim font-body text-body-md text-charcoal focus:border-crayon-red focus:ring-crayon-red">
         </div>
         <div class="flex flex-col gap-gutter-xs">
           <label for="join-email" class="font-label text-label-sm text-charcoal">Email address</label>
-          <input id="join-email" type="email" required placeholder="you@example.org" class="rounded-lg border-warm-paper-border bg-warm-paper-dim font-body text-body-md text-charcoal focus:border-crayon-red focus:ring-crayon-red">
+          <input id="join-email" name="entry.1076077945" type="email" autocomplete="email" required placeholder="you@example.org" class="rounded-lg border-warm-paper-border bg-warm-paper-dim font-body text-body-md text-charcoal focus:border-crayon-red focus:ring-crayon-red">
         </div>
       </form>
       <div id="join-success" class="hidden flex-col gap-gutter-sm py-gutter-md">
@@ -462,6 +457,11 @@
     }
     function handleJoinSubmit(e) {
       e.preventDefault();
+      const form = document.getElementById('join-form');
+      fetch('https://docs.google.com/forms/d/e/1FAIpQLSdk8jGtebEP3rqi-DIf7ucWPrpBdAhQrKFfPvB17CD3lMHnhA/formResponse', {
+        method: 'POST', mode: 'no-cors', body: new FormData(form)
+      }).catch(() => {});
+      form.reset();
       document.getElementById('join-form').classList.add('hidden');
       document.getElementById('join-success').classList.remove('hidden');
       document.getElementById('join-success').classList.add('flex');
