@@ -24,7 +24,7 @@
             <path d="M16.4 3.2C22.8 2.9 28.1 7.6 28.6 14.3C29.1 21.1 24.1 27.8 17.2 28.5C10.3 29.2 4.2 24.4 3.5 17.4C2.8 10.4 8.9 3.6 16.4 3.2Z" fill="#C9362D"></path>
             <path d="M9 11L15 7M8 17L20 9M10 22L23 13M14 25L24 19" stroke="#F8F5EC" stroke-width="1.1" stroke-linecap="round" opacity="0.45"></path>
           </svg>
-          <span class="font-display text-title-md text-charcoal tracking-tight">The Greatest</span>
+          <span class="font-display text-title-md text-charcoal tracking-tight whitespace-nowrap">The Greatest</span>
         </a>
 
         <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Primary">
@@ -52,8 +52,8 @@
         <div class="max-w-6xl mx-auto px-gutter-lg md:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
 
           <!-- Left Column: Title, Copy, Question & CTAs -->
-          <div class="lg:col-span-6 flex flex-col gap-gutter-lg items-start">
-            <div class="flex flex-col items-start">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg items-center text-center lg:items-start lg:text-left">
+            <div class="flex flex-col items-center lg:items-start">
               <svg width="88" height="36" viewBox="0 0 110 44" fill="none" aria-label="The" class="mb-gutter-xs">
                 <path d="M12 13C24 10 39 9 50 11M28 11C26 21 25 31 26 39M48 8C47 19 46 30 47 38M47 24C52 19 60 18 63 23C65 28 63 34 64 38M76 28C82 28 89 24 88 20C87 16 80 17 77 22C74 28 77 36 85 37C91 38 96 34 99 30" stroke="#C9362D" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path>
               </svg>
@@ -65,6 +65,8 @@
               </p>
             </div>
 
+            <img src="images/prayer-dots.png" alt="Central red crayon mark representing a child surrounded by colorful hand-drawn prayer dots" class="lg:hidden w-72 h-72 object-contain mix-blend-multiply">
+
             <p class="font-body text-body-md md:text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
               God’s children are being trafficked and sexually exploited, in person and online, at an unimaginable scale.
             </p>
@@ -73,7 +75,7 @@
               What might happen if God’s people <span class="text-crayon-red">committed to praying, together, for an entire year?</span>
             </h2>
 
-            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+            <div class="flex flex-col sm:flex-row w-full sm:w-auto items-stretch sm:items-center justify-center lg:justify-start gap-gutter-sm sm:gap-gutter-md pt-gutter-sm">
               <!-- COMPONENT: button-primary -->
               <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openJoinModal()" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-crayon-red px-gutter-xl py-gutter-md text-on-crayon-red transition-colors duration-state-change ease-state-change hover:bg-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crayon-red">
                 <span class="font-label text-label-lg" data-design-text-token="label-lg">Join the movement</span>
@@ -88,7 +90,7 @@
           </div>
 
           <!-- Right Column: Matthew 18 Dots Illustration -->
-          <div class="lg:col-span-6 flex flex-col items-center">
+          <div class="hidden lg:col-span-6 lg:flex flex-col items-center">
             <img src="images/prayer-dots.png" alt="Central red crayon mark representing a child surrounded by colorful hand-drawn prayer dots" class="w-full max-w-lg h-auto object-contain mix-blend-multiply">
           </div>
 
