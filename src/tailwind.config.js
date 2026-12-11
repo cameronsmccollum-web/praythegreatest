@@ -15,6 +15,7 @@ module.exports = {
         'on-crayon-red': '#FFFFFF',
         'midnight-blue': '#122238',
         'oxblood': '#2A1513',
+        'stone': '#E4E5E2',
         'on-midnight-blue': '#F8F5EC',
         'dot-gold': '#E8AE36',
         'dot-teal': '#2C7E76',
