@@ -17,9 +17,10 @@
 @media not ((hover:hover) and (pointer:fine)){
   .hover-hint{display:none}.tap-hint{display:inline}
 }
-.problem-reveal{display:none}
+.crisis-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows 250ms ease-out}
+.crisis-row.open .crisis-more{grid-template-rows:1fr}
+.crisis-row.open .crisis-plus{transform:rotate(45deg)}
 @media (hover:hover) and (pointer:fine){
-  .problem-reveal{display:grid;grid-template-rows:0fr;transition:grid-template-rows 280ms ease-out}
-  .problem-card:hover .problem-reveal,.problem-card:focus .problem-reveal,.problem-card:focus-within .problem-reveal{grid-template-rows:1fr}
-  .problem-card:hover .problem-art,.problem-card:focus .problem-art,.problem-card:focus-within .problem-art{opacity:.35}
+  .crisis-row:hover .crisis-more{grid-template-rows:1fr}
+  .crisis-row:hover .crisis-plus{transform:rotate(45deg)}
 }
