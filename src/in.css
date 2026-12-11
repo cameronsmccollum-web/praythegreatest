@@ -8,4 +8,12 @@
       background-image: radial-gradient(rgba(24, 24, 24, 0.03) 1px, transparent 0);
       background-size: 24px 24px;
     }
-  
+  .lord{font-variant:small-caps}
+.story-panel{display:none}
+.tap-hint{display:none}
+@media (hover:hover) and (pointer:fine){
+  .story-card:hover .story-panel,.story-card:focus-within .story-panel,.story-card:focus .story-panel{display:block}
+}
+@media not ((hover:hover) and (pointer:fine)){
+  .hover-hint{display:none}.tap-hint{display:inline}
+}
