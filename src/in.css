@@ -17,3 +17,10 @@
 @media not ((hover:hover) and (pointer:fine)){
   .hover-hint{display:none}.tap-hint{display:inline}
 }
+.crisis-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows 250ms ease-out}
+.crisis-row.open .crisis-more{grid-template-rows:1fr}
+.crisis-row.open .crisis-plus{transform:rotate(45deg)}
+@media (hover:hover) and (pointer:fine){
+  .crisis-row:hover .crisis-more{grid-template-rows:1fr}
+  .crisis-row:hover .crisis-plus{transform:rotate(45deg)}
+}
