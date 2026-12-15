@@ -553,7 +553,7 @@
               <span class="font-headline text-title-md text-on-crayon-red">What might God do in 52 weeks?</span>
               <span id="wednesday-readout" class="font-label text-label-sm text-on-crayon-red">Hover or tap any mark to preview a week</span>
             </div>
-            <div id="fifty-two-marks" class="grid gap-gutter-sm sm:gap-gutter-md py-gutter-md" style="grid-template-columns: repeat(13, minmax(0, 1fr));" role="group" aria-label="Fifty-two handmade marks representing each Wednesday in 2027"></div>
+            <div id="fifty-two-marks" class="grid gap-gutter-sm sm:gap-gutter-md py-gutter-md" style="grid-template-columns: repeat(13, minmax(0, 1fr));" role="group" aria-label="Fifty-two handmade marks representing each week of 2027"></div>
             <div class="flex flex-col gap-gutter-xs pt-gutter-sm max-w-3xl">
               <blockquote class="font-scripture text-scripture-md md:text-scripture-lg italic text-on-crayon-red text-pretty">
                 “If my people who are called by my name humble themselves, and pray and seek my face and turn from their wicked ways, then I will hear from heaven and will forgive their sin and heal their land.”
@@ -625,7 +625,7 @@
     <header class="flex items-start justify-between gap-gutter-md mb-gutter-lg">
       <div>
         <h2 id="modal-standard-01-title" class="font-headline text-headline-md text-charcoal" data-design-text-token="headline-md">Join The Greatest</h2>
-        <p id="modal-standard-01-desc" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">Fifty-two Wednesdays of prayer and fasting in 2027.</p>
+        <p id="modal-standard-01-desc" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">52 weeks of prayer and fasting in 2027.</p>
       </div>
       <button type="button" onclick="closeJoinModal()" aria-label="Close dialog" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-warm-paper-border text-charcoal hover:bg-light-surface-container">
         <span class="material-symbols-outlined" aria-hidden="true">close</span>
@@ -648,8 +648,8 @@
         </div>
       </form>
       <div id="join-success" class="hidden flex-col gap-gutter-sm py-gutter-md">
-        <p class="font-headline text-title-lg text-crayon-red">You are counted among the 52 Wednesdays.</p>
-        <p class="font-body text-body-md text-charcoal" data-design-text-token="body-md">Thank you for standing with the Church in 2027. We will send weekly prayer guides beginning January 2027.</p>
+        <p class="font-headline text-title-lg text-crayon-red">You’re in! Thank you for joining.</p>
+        <p class="font-body text-body-md text-charcoal" data-design-text-token="body-md">Check your inbox for a welcome email from us (and your spam folder, just in case). It has a quick way to invite the people you want to pray with each week.</p>
       </div>
     </div>
 
@@ -692,7 +692,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'group flex items-center justify-center p-gutter-xs rounded-full transition-transform duration-state-change hover:scale-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-warm-paper';
-        btn.setAttribute('aria-label', `Wednesday ${i + 1}: ${label}`);
+        btn.setAttribute('aria-label', `Week ${i + 1} of 52`);
         btn.innerHTML = `
           <svg width="${size}" height="${size}" viewBox="0 0 32 32" style="transform: rotate(${rot}deg)" aria-hidden="true">
             <path d="M16 4C22 3.5 27.5 8 28 15C28.5 22 23 27.5 16 28C9 28.5 4 23 3.5 16C3 9 9.5 4.5 16 4Z" fill="${i === 0 ? '#E8AE36' : '#F8F5EC'}" opacity="${(0.84 + rand() * 0.16).toFixed(2)}"/>
@@ -700,7 +700,7 @@
           </svg>
         `;
         const showWeek = () => {
-          readout.textContent = `Week ${i + 1} of 52 — Wednesday, ${label}`;
+          readout.textContent = `Week ${i + 1} of 52`;
         };
         btn.addEventListener('mouseenter', showWeek);
         btn.addEventListener('focus', showWeek);
