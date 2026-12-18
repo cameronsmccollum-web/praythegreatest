@@ -84,6 +84,7 @@ function join(p) {
     addRow('Members', [new Date(), f.first, f.last, f.email, f.phone, code, g ? g.name : '', 'Member']);
     if (g) sheet('Groups').getRange(g.row, GROUP_COLS.indexOf('Members') + 1).setValue(Number(g.members || 0) + 1);
     memberEmail(f, g);
+    if (g) leaderNotice(f, g);
   }
   return { ok: true, group: g ? g.name : '' };
 }
@@ -124,6 +125,22 @@ function memberEmail(f, g) {
     signoff()
   );
   send(f.email, 'You’re in: praying and fasting for children in 2027', f.first, P, ' (just forward them this email)');
+}
+
+function leaderNotice(f, g) {
+  if (!validEmail(g.leaderEmail)) return;
+  const roster = sheet('Members').getDataRange().getValues().slice(1).filter(function (r) { return String(r[5]) === g.code; });
+  const name = (f.first + ' ' + f.last).trim();
+  const P = [
+    'Good news: <strong>' + esc(name) + '</strong> just joined <strong>' + esc(g.name) + '</strong>.',
+    'Email: <a href="mailto:' + esc(f.email) + '" style="color:#C9362D">' + esc(f.email) + '</a>' + (f.phone ? '<br>Phone: ' + esc(f.phone) : ''),
+    '<strong>Your group so far (' + roster.length + '):</strong><br>' + roster.map(function (r) {
+      return esc((r[1] + ' ' + r[2]).trim()) + ' · ' + esc(r[3]) + (r[4] ? ' · ' + esc(r[4]) : '') + (r[7] === 'Leader' ? ' (you)' : '');
+    }).join('<br>'),
+    'Keep sharing your invite link: <a href="' + SITE + '/?g=' + g.code + '" style="color:#C9362D">' + SITE.replace('https://', '') + '/?g=' + g.code + '</a>',
+    signoff()
+  ];
+  send(g.leaderEmail, 'New member in ' + g.name + ': ' + name, g.leaderFirst, P);
 }
 
 function inviteLink(first, link, groupName) {
@@ -201,7 +218,7 @@ function addRow(name, values) {
 function readGroups() {
   const v = sheet('Groups').getDataRange().getValues();
   return v.slice(1).map(function (r, i) {
-    return { row: i + 2, code: String(r[1]), name: r[2], leaderFirst: r[3], day: r[7], time: r[8], tz: r[9], format: r[10], members: r[12] };
+    return { row: i + 2, code: String(r[1]), name: r[2], leaderFirst: r[3], day: r[7], time: r[8], tz: r[9], format: r[10], members: r[12], leaderEmail: r[5] };
   }).filter(function (g) { return g.code; });
 }
 
