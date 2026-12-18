@@ -1122,6 +1122,11 @@
       navigator.share({ title: 'Pray with me in 2027', text: groupShareText.replace(/ Join here: .*$/, ''), url: groupLink }).catch(() => {});
     }
 
+    // Direct link to the Start a group form: praythegreatest.com/#start-a-group
+    function checkStartHash() { if (location.hash === '#start-a-group' && !groupModal.open) openGroupModal(); }
+    window.addEventListener('hashchange', checkStartHash);
+    checkStartHash();
+
     // Invite links: praythegreatest.com/?g=CODE
     (function initInvite() {
       const code = (new URLSearchParams(location.search).get('g') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
