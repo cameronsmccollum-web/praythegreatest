@@ -140,7 +140,7 @@ function leaderNotice(f, g) {
     (function () {
       const others = roster.filter(function (r) { return r[7] !== 'Leader' && validEmail(String(r[3])); }).map(function (r) { return String(r[3]); });
       if (!others.length) return '';
-      return '<a href="mailto:' + others.map(encodeURIComponent).join(',') + '?subject=' + encodeURIComponent(g.name + ': praying together') +
+      return '<a href="mailto:' + others.map(function (e) { return e.replace(/[^A-Za-z0-9.!#$%&*+\/=?^_`{|}~@-]/g, ''); }).join(',') + '?subject=' + encodeURIComponent(g.name + ': praying together') +
         '" style="display:inline-block;background:#C9362D;color:#ffffff;text-decoration:none;font-weight:bold;padding:10px 20px;border-radius:999px">Email your whole group</a>';
     })(),
     'Keep sharing your invite link: <a href="' + SITE + '/?g=' + g.code + '" style="color:#C9362D">' + SITE.replace('https://', '') + '/?g=' + g.code + '</a>',
