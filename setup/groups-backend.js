@@ -137,9 +137,15 @@ function leaderNotice(f, g) {
     '<strong>Your group so far (' + roster.length + '):</strong><br>' + roster.map(function (r) {
       return esc((r[1] + ' ' + r[2]).trim()) + ' · ' + esc(r[3]) + (r[4] ? ' · ' + esc(r[4]) : '') + (r[7] === 'Leader' ? ' (you)' : '');
     }).join('<br>'),
+    (function () {
+      const others = roster.filter(function (r) { return r[7] !== 'Leader' && validEmail(String(r[3])); }).map(function (r) { return String(r[3]); });
+      if (!others.length) return '';
+      return '<a href="mailto:' + others.map(encodeURIComponent).join(',') + '?subject=' + encodeURIComponent(g.name + ': praying together') +
+        '" style="display:inline-block;background:#C9362D;color:#ffffff;text-decoration:none;font-weight:bold;padding:10px 20px;border-radius:999px">Email your whole group</a>';
+    })(),
     'Keep sharing your invite link: <a href="' + SITE + '/?g=' + g.code + '" style="color:#C9362D">' + SITE.replace('https://', '') + '/?g=' + g.code + '</a>',
     signoff()
-  ];
+  ].filter(Boolean);
   send(g.leaderEmail, 'New member in ' + g.name + ': ' + name, g.leaderFirst, P);
 }
 
